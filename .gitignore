@@ -1,0 +1,13 @@
+*.pem
+*.key
+*.crt
+*.kubeconfig
+kubeconfig*
+*.db
+etcd-snapshot*
+.aws/
+credentials
+*.env
+*.log
+*.swp
+.DS_Store
