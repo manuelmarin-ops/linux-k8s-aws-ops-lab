@@ -11,6 +11,14 @@ CERT="${PKI_DIR}/server.crt"
 KEY="${PKI_DIR}/server.key"
 ENDPOINTS="https://127.0.0.1:2379"
 
+run_snapshot_tool() {
+  if command -v etcdutl >/dev/null 2>&1; then
+    sudo ETCDUTL_API=3 etcdutl snapshot "$@"
+  else
+    sudo ETCDCTL_API=3 etcdctl snapshot "$@"
+  fi
+}
+
 case "$ACTION" in
   backup)
     sudo mkdir -p "$(dirname "$SNAPSHOT_PATH")"
@@ -19,11 +27,11 @@ case "$ACTION" in
       --cacert="$CACERT" \
       --cert="$CERT" \
       --key="$KEY"
-    sudo ETCDUTL_API=3 etcdutl snapshot status "$SNAPSHOT_PATH" --write-out=table
+    run_snapshot_tool status "$SNAPSHOT_PATH" --write-out=table
     ;;
   restore)
     sudo rm -rf "$RESTORE_DIR"
-    sudo ETCDUTL_API=3 etcdutl snapshot restore "$SNAPSHOT_PATH" \
+    run_snapshot_tool restore "$SNAPSHOT_PATH" \
       --data-dir="$RESTORE_DIR"
     echo "Snapshot restaurado en ${RESTORE_DIR}. Ajustar hostPath en /etc/kubernetes/manifests/etcd.yaml para activar."
     ;;
