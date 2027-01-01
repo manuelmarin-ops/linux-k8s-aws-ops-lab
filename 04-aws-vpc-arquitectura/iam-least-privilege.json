@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListarSoloPrefijoApp",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::lab-ops-ejemplo-datos",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "app/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "LeerYEscribirObjetosApp",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::lab-ops-ejemplo-datos/app/*"
+    },
+    {
+      "Sid": "UsoKmsSoloViaS3",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:eu-west-1:111122223333:key/00000000-0000-0000-0000-000000000000",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": "https://amazonaws.com"
+        }
+      }
+    }
+  ]
+}
